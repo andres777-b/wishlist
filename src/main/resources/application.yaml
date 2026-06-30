@@ -3,15 +3,15 @@ spring:
     name: wishlist
 
   datasource:
-    url: jdbc:mysql://localhost:3306/wishlist_db
-    username: root
-    password: ab1485
-    driver-class-name: com.mysql.cj.jdbc.Driver # Driver mysql
+    url: ${DB_URL:jdbc:mysql://localhost:3306/wishlist_db}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:ab1485}
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa: # Configuración de JPA/Hibernate (ORM)
     database-platform: org.hibernate.dialect.MySQLDialect # Dialecto para MySQL: traduce SQL a sintaxis MySQL
     hibernate: # Subconfig de Hibernate
-      ddl-auto: none # Crear/Actualizar tablas automaticamente
+      ddl-auto: update # Crear/Actualizar tablas automaticamente
     show-sql: true # Mostrar SQL generado en los logs
     properties: # Propiedades extras de hibernate
       hibernate:
@@ -19,9 +19,9 @@ spring:
 
 # Configuracion del puerto
 server:
-  port: 9090
+  port: ${PORT:9090}
   servlet:
-    context-path: /api/v1/wishlist_db # Context path para toda la aplicación
+    context-path: /api/v1/wishlist_db
 
 logging: # sección de logs
   level: # niveles de logs
